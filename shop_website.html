@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Назар - Інтернет магазин</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #ff6b35;
+    --secondary: #f7931e;
+    --accent: #004e89;
+    --dark: #1a1a1a;
+    --light: #f5f5f5;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navbar */
+.navbar {
+    background: rgba(26, 26, 26, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.6s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 107, 53, 0.5)); }
+    50% { filter: drop-shadow(0 0 20px rgba(255, 107, 53, 0.8)); }
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--light);
+    text-decoration: none;
+    transition: all 0.3s;
+    position: relative;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 107, 53, 0.1);
+    border-radius: 50%;
+    top: -50px;
+    right: -50px;
+    animation: float 6s ease-in-out infinite;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: rgba(247, 147, 30, 0.1);
+    border-radius: 50%;
+    bottom: -30px;
+    left: -30px;
+    animation: float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(20px); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 1s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.btn-hero {
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+}
+
+.btn-hero:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(255, 107, 53, 0.5);
+}
+
+/* Catalog Section */
+.catalog {
+    padding: 80px 0;
+    background: var(--light);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--dark);
+    position: relative;
+    animation: slideInTitle 0.8s ease;
+}
+
+@keyframes slideInTitle {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    margin: 1rem auto 0;
+    border-radius: 2px;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s;
+    animation: popIn 0.5s ease backwards;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.product-image {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    transition: all 0.3s;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.1);
+}
+
+.product-info {
+    padding: 1.5rem;
+}
+
+.product-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+}
+
+.product-description {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.price-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.price.old {
+    font-size: 1rem;
+    color: #999;
+    text-decoration: line-through;
+}
+
+.discount-badge {
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.btn-add-cart {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.btn-add-cart:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+}
+
+.btn-add-cart:active {
+    transform: scale(0.98);
+}
+
+/* Cart Sidebar */
+.cart-sidebar {
+    position: fixed;
+    right: -400px;
+    top: 0;
+    width: 400px;
+    height: 100vh;
+    background: white;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+    z-index: 200;
+    transition: right 0.3s ease;
+    overflow-y: auto;
+}
+
+.cart-sidebar.active {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.close-cart {
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.close-cart:hover {
+    transform: rotate(90deg);
+}
+
+.cart-items {
+    padding: 1.5rem;
+    flex: 1;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: var(--light);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    animation: slideInLeft 0.3s ease;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-name {
+    font-weight: bold;
+    color: var(--dark);
+}
+
+.cart-item-price {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.remove-item {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.remove-item:hover {
+    transform: scale(1.2) rotate(45deg);
+}
+
+.cart-footer {
+    padding: 1.5rem;
+    border-top: 2px solid var(--light);
+    background: var(--light);
+}
+
+.cart-total {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    color: var(--dark);
+}
+
+.btn-checkout {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-checkout:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+}
+
+/* About Section */
+.about {
+    padding: 80px 0;
+    background: white;
+}
+
+.about-content {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #555;
+    animation: fadeInUp 0.8s ease;
+}
+
+.about-content p {
+    margin-bottom: 1.5rem;
+}
+
+/* Contacts Section */
+.contacts {
+    padding: 80px 0;
+    background: var(--light);
+}
+
+.contacts-content {
+    font-size: 1.2rem;
+    text-align: center;
+    animation: fadeInUp 0.8s ease;
+}
+
+.contacts-content p {
+    margin-bottom: 1.5rem;
+}
+
+.contacts-content a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.contacts-content a:hover {
+    text-decoration: underline;
+    transform: scale(1.05);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 300;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.close:hover {
+    color: var(--primary);
+    transform: rotate(90deg);
+}
+
+#auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+#auth-form input,
+#auth-form select {
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+#auth-form input:focus,
+#auth-form select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(255, 107, 53, 0.2);
+}
+
+.btn-primary {
+    padding: 12px;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+}
+
+/* Footer */
+.footer {
+    background: var(--dark);
+    color: var(--light);
+    text-align: center;
+    padding: 2rem;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        gap: 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .cart-sidebar {
+        width: 100%;
+        right: -100%;
+    }
+}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">🛍️ Назар Shop</div>
+            <ul class="nav-links">
+                <li><a href="#home">Головна</a></li>
+                <li><a href="#catalog">Каталог</a></li>
+                <li><a href="#about">Про нас</a></li>
+                <li><a href="#contacts">Контакти</a></li>
+                <li><a href="#" class="cart-icon" onclick="toggleCart()">🛒 Кошик (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Ласкаво просимо до Назар Shop</h1>
+            <p class="hero-subtitle">Якісні товари зі знижками</p>
+            <button class="btn-hero" onclick="document.getElementById('catalog').scrollIntoView({behavior: 'smooth'})">Перейти до каталогу</button>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Ваш кошик</h2>
+            <span class="close-cart" onclick="toggleCart()">×</span>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">Сума: <strong id="total-price">0 грн</strong></div>
+            <button class="btn-checkout" onclick="checkout()">До оплати</button>
+        </div>
+    </div>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="catalog">
+        <div class="container">
+            <h2 class="section-title">Наш каталог</h2>
+            <div class="products-grid" id="products-grid"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Про нас</h2>
+            <div class="about-content">
+                <p><strong>Назар</strong> - ваш надійний партнер в сфері якісних товарів. Ми розташовані в селі Біла, Тернопіль.</p>
+                <p>Наш офіс: село Біла, Тернопіль</p>
+                <p>Ми пропонуємо широкий вибір товарів з найкращими цінами та регулярними знижками!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts Section -->
+    <section id="contacts" class="contacts">
+        <div class="container">
+            <h2 class="section-title">Контакти</h2>
+            <div class="contacts-content">
+                <p><strong>Телефон:</strong> <a href="tel:+380688381886">+380688381886</a></p>
+                <p><strong>Email:</strong> <a href="mailto:kholiavanazar@gmail.com">kholiavanazar@gmail.com</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('auth-modal')">&times;</span>
+            <h2 id="auth-title">Реєстрація</h2>
+            <form id="auth-form">
+                <input type="text" id="full-name" placeholder="ПІБ" required>
+                <input type="tel" id="phone" placeholder="Номер телефону" required>
+                <input type="email" id="email" placeholder="E-пошта" required>
+                <input type="text" id="address" placeholder="Адреса нової пошти" required>
+                
+                <label><strong>Спосіб оплати:</strong></label>
+                <select id="payment-method" required>
+                    <option value="">Виберіть спосіб</option>
+                    <option value="nova_poshta">При отриманні на новій пошті</option>
+                    <option value="card">Наперед на карту</option>
+                </select>
+                
+                <button type="button" class="btn-primary" onclick="submitOrder()">Оформити замовлення</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 Назар Shop. Всі права захищені.</p>
+    </footer>
+
+    <script>
+// ===== НАЛАШТУВАННЯ TELEGRAM БОТА =====
+// ВСТАВЬ СВОЄ ЗНАЧЕННЯ СЮДИ:
+const TELEGRAM_BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE'; // Замініш на свій токен (наприклад: 123456789:ABCdefGHIjklMNOpqrsTUVwxyz)
+const TELEGRAM_CHAT_ID = 'YOUR_CHAT_ID_HERE'; // Замініш на свій ID (наприклад: 987654321)
+
+// Товари в каталозі
+const products = [
+    { id: 1, name: 'Товар 1', description: 'Якісний товар', price: 500, oldPrice: 750, discount: 33, emoji: '📱' },
+    { id: 2, name: 'Товар 2', description: 'Популярний вибір', price: 300, oldPrice: 400, discount: 25, emoji: '💻' },
+    { id: 3, name: 'Товар 3', description: 'Бестселер', price: 800, oldPrice: 1000, discount: 20, emoji: '🎧' },
+    { id: 4, name: 'Пукікакі', description: 'Новинка!', price: 12345, oldPrice: null, discount: null, emoji: '🍰' }
+];
+
+let cart = [];
+
+// Ініціалізація
+document.addEventListener('DOMContentLoaded', () => {
+    renderProducts();
+    loadCart();
+});
+
+// Рендер товарів
+function renderProducts() {
+    const grid = document.getElementById('products-grid');
+    grid.innerHTML = '';
+    
+    products.forEach((product, index) => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.style.animationDelay = `${index * 0.1}s`;
+        
+        let discountHTML = '';
+        if (product.discount) {
+            discountHTML = `<span class="discount-badge">-${product.discount}%</span>`;
+        }
+        
+        let priceHTML = `<span class="price">${product.price} грн</span>`;
+        if (product.oldPrice) {
+            priceHTML = `<span class="price old">${product.oldPrice} грн</span>` + priceHTML;
+        }
+        
+        card.innerHTML = `
+            <div class="product-image">${product.emoji}</div>
+            <div class="product-info">
+                <div class="product-name">${product.name}</div>
+                <div class="product-description">${product.description}</div>
+                <div class="price-section">
+                    <div>${priceHTML}</div>
+                    ${discountHTML}
+                </div>
+                <button class="btn-add-cart" onclick="addToCart(${product.id})">Додати в кошик</button>
+            </div>
+        `;
+        
+        grid.appendChild(card);
+    });
+}
+
+// Додати в кошик
+function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    const existingItem = cart.find(item => item.id === productId);
+    
+    if (existingItem) {
+        existingItem.quantity++;
+    } else {
+        cart.push({ ...product, quantity: 1 });
+    }
+    
+    updateCart();
+    
+    // Анімація
+    const btn = event.target;
+    btn.textContent = '✓ Додано!';
+    setTimeout(() => {
+        btn.textContent = 'Додати в кошик';
+    }, 1500);
+}
+
+// Оновити кошик
+function updateCart() {
+    saveCart();
+    document.getElementById('cart-count').textContent = cart.length;
+    renderCartItems();
+}
+
+// Рендер товарів у кошику
+function renderCartItems() {
+    const cartItems = document.getElementById('cart-items');
+    let total = 0;
+    
+    if (cart.length === 0) {
+        cartItems.innerHTML = '<p style="text-align: center; color: #999;">Ваш кошик порожній</p>';
+    } else {
+        cartItems.innerHTML = cart.map(item => {
+            const itemTotal = item.price * item.quantity;
+            total += itemTotal;
+            return `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">${item.price} грн × ${item.quantity}</div>
+                    </div>
+                    <button class="remove-item" onclick="removeFromCart(${item.id})">×</button>
+                </div>
+            `;
+        }).join('');
+    }
+    
+    document.getElementById('total-price').textContent = total + ' грн';
+}
+
+// Видалити з кошика
+function removeFromCart(productId) {
+    cart = cart.filter(item => item.id !== productId);
+    updateCart();
+}
+
+// Сохранити кошик
+function saveCart() {
+    // Дані зберігаються в пам'яті, можна додати збереження в браузер
+}
+
+// Завантажити кошик
+function loadCart() {
+    // При перезавантаженні сторінки кошик очищується
+    cart = [];
+    updateCart();
+}
+
+// Відкрити/закрити кошик
+function toggleCart() {
+    const sidebar = document.getElementById('cart-sidebar');
+    sidebar.classList.toggle('active');
+}
+
+// Перейти до оплати
+function checkout() {
+    if (cart.length === 0) {
+        alert('Кошик порожній!');
+        return;
+    }
+    
+    openModal('auth-modal');
+    toggleCart();
+}
+
+// Відправити замовлення
+function submitOrder() {
+    const fullName = document.getElementById('full-name').value;
+    const phone = document.getElementById('phone').value;
+    const email = document.getElementById('email').value;
+    const address = document.getElementById('address').value;
+    const paymentMethod = document.getElementById('payment-method').value;
+    
+    if (!fullName || !phone || !email || !address || !paymentMethod) {
+        alert('Заповніть усі поля!');
+        return;
+    }
+    
+    // Формування замовлення
+    let orderText = `📦 <b>НОВЕ ЗАМОВЛЕННЯ</b>\n\n`;
+    orderText += `👤 <b>ПІБ:</b> ${fullName}\n`;
+    orderText += `📱 <b>Телефон:</b> ${phone}\n`;
+    orderText += `📧 <b>Email:</b> ${email}\n`;
+    orderText += `📍 <b>Адреса:</b> ${address}\n`;
+    orderText += `💳 <b>Спосіб оплати:</b> ${paymentMethod === 'nova_poshta' ? 'При отриманні на новій пошті' : 'Наперед на карту'}\n\n`;
+    orderText += `<b>Товари:</b>\n`;
+    
+    let total = 0;
+    cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        orderText += `• ${item.name} - ${item.price} грн × ${item.quantity} = ${itemTotal} грн\n`;
+    });
+    
+    orderText += `\n💰 <b>Сума замовлення:</b> ${total} грн`;
+    
+    // Відправити в Telegram
+    sendToTelegram(orderText);
+    
+    // Очистити форму
+    document.getElementById('auth-form').reset();
+    closeModal('auth-modal');
+    cart = [];
+    updateCart();
+    alert('✅ Замовлення успішно оформлено! Дякуємо за покупку!');
+}
+
+// Відправити повідомлення в Telegram
+function sendToTelegram(message) {
+    if (!TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE') {
+        console.warn('⚠️ Telegram API не налаштований. Вставте TELEGRAM_BOT_TOKEN та TELEGRAM_CHAT_ID');
+        console.log('Текст замовлення:\n' + message);
+        return;
+    }
+    
+    const apiUrl = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+    
+    fetch(apiUrl, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: message,
+            parse_mode: 'HTML'
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.ok) {
+            console.log('✅ Замовлення відправлено в Telegram');
+        } else {
+            console.error('❌ Помилка Telegram:', data.description);
+        }
+    })
+    .catch(error => console.error('❌ Помилка:', error));
+}
+
+// Модальні вікна
+function openModal(modalId) {
+    const modal = document.getElementById(modalId);
+    modal.classList.add('active');
+}
+
+function closeModal(modalId) {
+    const modal = document.getElementById(modalId);
+    modal.classList.remove('active');
+}
+
+// Закрити модаль при клацанні поза ней
+window.onclick = (event) => {
+    const modal = document.getElementById('auth-modal');
+    if (event.target === modal) {
+        closeModal('auth-modal');
+    }
+};
+    </script>
+</body>
+</html>
